@@ -55,10 +55,10 @@ function Layout() {
           className="relative"
           initial={{ clipPath: "inset(0 50% 0 50%)" }}  // hidden (collapsed at center)
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }} // fully revealed
-          transition={{ duration: 2, ease: "backOut", delay: 1.75 }}
+          transition={{ duration: 2, ease: "backOut", delay: 1.5 }} // duration and easing
         >
           <Navbar />
-          <Routes>
+          <Routes location={location} key={location.pathname}>
             <Route path="*" element={<NotFound />} />
             <Route index path="/" element={<Home />} />
             <Route path="/home-2" element={<Home2 />} />
@@ -86,9 +86,7 @@ function Layout() {
             <Route path="/blog/blog-details" element={<BlogDetails />} />
             <Route path="/contact-us" element={<ContactUs />} />
           </Routes>
-          {!isHome2 ?
-            <Footer />
-            : <Footer2 />}
+          {!isHome2 ? <Footer /> : <Footer2 />}
         </motion.div>
       </AnimatePresence>
     </div>
