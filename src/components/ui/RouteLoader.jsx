@@ -12,7 +12,7 @@ function RouteLoader() {
         setIsLoading(true);
         const timeout = setTimeout(() => {
             setIsLoading(false);
-        }, 1000);
+        }, 800);
 
         return () => clearTimeout(timeout);
     }, [location.pathname]);
@@ -25,7 +25,7 @@ function RouteLoader() {
                     initial={{ opacity: 1, y: 0 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ y: -1000, opacity: 1 }}
-                    transition={{ duration: 1, ease: "easeInOut" }}
+                    transition={{ duration: 0.8, ease: "easeInOut" }}
                     className="fixed inset-0 z-50"
                 >
                     <Spinner />
